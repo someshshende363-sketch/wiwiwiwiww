@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift For You!</title>
+    <style>
+        body { background-color: #ffe4e1; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .gift-container { width: 150px; height: 150px; cursor: pointer; position: relative; transform: transform 0.3s; }
+        .gift-container:hover { transform: scale(1.1); }
+        .box-body { width: 100%; height: 100%; background-color: #ff6b6b; position: absolute; bottom: 0; border-radius: 10px; }
+        .box-lid { width: 110%; height: 30px; background-color: #f14757; position: absolute; top: -10px; left: -5%; z-index: 2; transition: transform 0.5s ease; border-radius: 5px; }
+        .ribbon { width: 30px; height: 100%; background-color: #ff2040; position: absolute; left: 50%; transform: translateX(-50%); }
+        #message { display: none; margin-top: 30px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); max-width: 80%; text-align: center; animation: fadeIn 1s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        h1 { color: #f14757; }
+    </style>
+</head>
+<body>
+    <h2 id="instruction">Click the gift to open it!🎁</h2>
+    <div class="gift-container" onclick="openGift()">
+        <div class="box-lid" id="lid"><div class="ribbon" style="height: 30px;"></div></div>
+        <div class="box-body"><div class="ribbon"></div></div>
+    </div>
+    <div id="message">
+        <h1>Happy Birthday! 🎉</h1>
+        <p>To my Honeyyy!!!!,💖</p>
+        <p>wishing you the very very happiest birthday!! <b>may all your dreams come true, and always keep smiling. You are such an important part of my life.</p>
+        <p> 咪咪，我不知道你对我是什么感觉，也不知道你怎么看我，我知道有时候我很烦，总是一直给你发信息，我只是……不想失去你。我意识到你对我来说是如此完美的时候，是我最终哭的时候。我想那是在新年的那天，当时我孤单一人，我的意思是这对我来说不新鲜。我从小就总是独自度过时光，但那天我不知道自己发生了什么。你就在我哭泣的时候……谢谢你陪在身边。我知道自己可能不是你眼中的第一……也许你不在我身边的时候我会嫉妒，但没关系……我尊重你的时间。:) 我离你很远……但你仍然在短短的时间里给了我那么多快乐……我不知道，但你身上有些东西非常特别 当我第一次遇见你时，我没想到你会对我变得这么重要。我们曾经是陌生人，但现在你是我一天都不能不跟你说话的人。但我尽量不要总是打扰你。嘿，记住，你不必向我隐藏你的悲伤。我在这里不仅仅为了你的笑容，我也在这里陪伴你的沉默。luv u 💫</p>
+        <p><b>from your lovely!!! 🎁</b></p>
+        <p>—Honey</p>
+    </div>
+    <script>
+        function openGift() {
+            document.getElementById("lid").style.transform = "translateY(100px) rotate(30deg)";
+            document.getElementById("instruction").style.display = "none";
+
+            setTimeout(() => {
+                document.getElementById("message").style.display = "block";
+                confettiEffect();
+            }, 500);
+        }
+
+        function confettiEffect() {
+            for (let i = 0; i < 100; i++) {
+                const div = document.createElement("div");
+                div.style.position = "fixed";
+                div.style.left = Math.random() * 100 + "vw";
+                div.style.top = "0px";
+                div.style.width = "10px";
+                div.style.height = "10px";
+                div.style.backgroundColor = ["#ff6b6b", "#f14757", "#ff2040"][Math.floor(Math.random() * 3)];
+                div.style.borderRadius = "50%";
+                document.body.appendChild(div);
+                div.animate([
+                    { transform: "translateY(0px)" },
+                    { transform: "translateY(100vh)" }
+                ], { duration: 2000 * Math.random() + 3000 });
+                setTimeout(() => div.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html> 
